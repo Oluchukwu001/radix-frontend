@@ -1,4 +1,3 @@
-// campus.api.ts
 import { useMutation, useQuery, useQueryClient, UseQueryOptions } from '@tanstack/react-query';
 import { CampusRequestDTO, CampusResponseDTO } from './campus.types';
 import { axiosInstance } from '../../shared/utils/axiosInstance';

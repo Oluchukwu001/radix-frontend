@@ -1,3 +1,4 @@
+// Sidebar.tsx
 "use client";
 
 import Link from "next/link";
@@ -32,12 +33,12 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="flex h-full w-64 flex-col border-r border-neutral-800 bg-neutral-950">
-      <div className="flex h-16 items-center gap-2 border-b border-neutral-800 px-5">
+    <aside className="flex h-full w-64 flex-col border-r border-gray-200 bg-white">
+      <div className="flex h-16 items-center gap-2 border-b border-gray-200 px-5">
         <div className="flex h-8 w-8 items-center justify-center rounded-md bg-sky-600 text-sm font-semibold text-white">
           SN
         </div>
-        <span className="text-sm font-semibold text-neutral-100">
+        <span className="text-sm font-semibold text-gray-900">
           School Nav Admin
         </span>
       </div>
@@ -57,8 +58,8 @@ export function Sidebar() {
                   className={[
                     "flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
                     active
-                      ? "bg-sky-600/15 text-sky-400"
-                      : "text-neutral-400 hover:bg-neutral-900 hover:text-neutral-100",
+                      ? "bg-sky-100 text-sky-700"
+                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900",
                   ].join(" ")}
                 >
                   <Icon size={17} className="shrink-0" />
@@ -70,8 +71,8 @@ export function Sidebar() {
         </ul>
       </nav>
 
-      <div className="border-t border-neutral-800 p-4">
-        <p className="text-xs text-neutral-600">v1.0.0</p>
+      <div className="border-t border-gray-200 p-4">
+        <p className="text-xs text-gray-400">v1.0.0</p>
       </div>
     </aside>
   );

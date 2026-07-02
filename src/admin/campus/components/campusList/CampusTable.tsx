@@ -1,16 +1,11 @@
-// CampusTable.tsx
 'use client';
 
-import { useState } from 'react';
-import { Pencil, Trash2, Plus, Search } from 'lucide-react';
+import { Pencil, Trash2, Plus } from 'lucide-react';
 import { useCampusStore } from '../../utils/campus.store';
 import { useCampuses } from '../../utils/campus.api';
 import { CampusResponseDTO } from '../../utils/campus.types';
 
 export default function CampusTable() {
-  const [searchTerm, setSearchTerm] = useState('');
-  
-  // Use the hook with object parameters
   const { data, isLoading, error } = useCampuses({
     page: 0,
     size: 100,
@@ -19,13 +14,6 @@ export default function CampusTable() {
   });
   
   const { openCreateModal, openUpdateModal, openDeleteModal, setSelectedCampus } = useCampusStore();
-
-  // ─── Filter campuses by search term ──────────────────────────
-  const filteredCampuses = data?.content?.filter((campus) =>
-    campus.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    campus.campusCode.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    campus.address.toLowerCase().includes(searchTerm.toLowerCase())
-  ) || [];
 
   // ─── Handlers ──────────────────────────────────────────────────
   const handleCreate = () => {
@@ -63,26 +51,6 @@ export default function CampusTable() {
   // ─── Render ──────────────────────────────────────────────────
   return (
     <div className="w-full">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-        <div className="relative w-full sm:w-80">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-          <input
-            type="text"
-            placeholder="Search campuses..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-blue-400 transition-colors"
-          />
-        </div>
-        <button
-          onClick={handleCreate}
-          className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-xl hover:bg-blue-700 transition-colors whitespace-nowrap"
-        >
-          <Plus className="w-4 h-4" />
-          Add Campus
-        </button>
-      </div>
 
       {/* Table */}
       <div className="overflow-x-auto bg-white rounded-2xl border border-gray-200">
@@ -107,14 +75,14 @@ export default function CampusTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
-            {filteredCampuses.length === 0 ? (
+            {data?.content?.length === 0 ? (
               <tr>
                 <td colSpan={5} className="px-4 py-8 text-center text-gray-500">
-                  {searchTerm ? 'No campuses match your search' : 'No campuses found'}
+                  No campuses found
                 </td>
               </tr>
             ) : (
-              filteredCampuses.map((campus) => (
+              data?.content?.map((campus) => (
                 <tr
                   key={campus.id}
                   className="hover:bg-gray-50 transition-colors"
@@ -154,11 +122,6 @@ export default function CampusTable() {
             )}
           </tbody>
         </table>
-      </div>
-
-      {/* Footer - showing total count */}
-      <div className="mt-4 text-sm text-gray-500">
-        Showing {filteredCampuses.length} of {data?.totalElements || 0} campuses
       </div>
     </div>
   );
